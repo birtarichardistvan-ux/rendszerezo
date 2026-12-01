@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tesztelőknek – Rendszerező</title>
+<meta name="description" content="Útmutató a Rendszerező app teszteléséhez.">
+<link rel="icon" href="icon.png">
+<style>
+  :root { --bg: #111315; --surface: #1C1F23; --text: #F2F3F5; --muted: #A3A9B3; --accent: #C6F432; }
+  @media (prefers-color-scheme: light) {
+    :root { --bg: #EEF0F3; --surface: #FFFFFF; --text: #15181C; --muted: #5D6470; --accent: #4C7A00; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 720px; margin: 0 auto; padding: 32px 16px 64px; }
+  header { display: flex; align-items: center; gap: 14px; margin-bottom: 24px; }
+  header img { width: 56px; height: 56px; border-radius: 14px; }
+  h1 { font-size: 30px; line-height: 1.2; margin: 0; }
+  h2 { font-size: 20px; margin: 32px 0 8px; }
+  a { color: var(--accent); }
+  .muted { color: var(--muted); }
+  .card { background: var(--surface); border-radius: 18px; padding: 4px 20px; margin: 16px 0; }
+  ul, ol { padding-left: 22px; }
+  li { margin: 4px 0; }
+  .button { display: inline-block; background: var(--accent); color: var(--bg); font-weight: 700; text-decoration: none; padding: 14px 24px; border-radius: 28px; margin: 8px 0; }
+  footer { margin-top: 48px; font-size: 14px; color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+<header><img src="icon.png" alt=""><h1>Tesztelőknek</h1></header>
+<p>Köszönjük, hogy kipróbálod a Rendszerezőt! Ez egy korai, alfa tesztverzió (0.0.1): előfordulhatnak benne hibák, és még sok minden változik. Épp ebben segítesz, ha szólsz, mi nem működik vagy mi hiányzik.</p>
+<p class="muted">Kell hozzá: Android telefon. (iPhone-ra egyelőre nem érhető el.)</p>
+
+<h2>1. Telepítés</h2>
+<p>A letöltőlinket a meghívó üzenetben kapod meg.</p>
+<ol>
+<li>Nyisd meg a letöltőlinket <strong>a telefonodon</strong>, és töltsd le az appot (.apk fájl).</li>
+<li>Nyisd meg a letöltött fájlt (értesítésből vagy a Letöltések mappából).</li>
+<li>Ha a telefon azt írja, hogy ismeretlen forrásból nem telepíthet: koppints a <strong>Beállítások</strong> gombra, kapcsold be az <strong>„Engedélyezés ebből a forrásból”</strong> lehetőséget, majd lépj vissza.</li>
+<li>Ha a Google Play Protect figyelmeztet („Nem biztonságos alkalmazás” vagy hasonló): koppints a <strong>További részletek</strong>, majd a <strong>Telepítés mindenképp</strong> lehetőségre. Ez azért jelenik meg, mert az app még nincs fent a Play áruházban.</li>
+<li>Koppints a <strong>Telepítés</strong> gombra, majd a <strong>Megnyitás</strong> gombra.</li>
+</ol>
+
+<h2>2. Belépés</h2>
+<ul>
+<li><strong>Google-fiókkal:</strong> a leggyorsabb, egy koppintás.</li>
+<li><strong>E-mail-címmel:</strong> regisztráció után egy 6 jegyű kódot kapsz levélben. Ha pár percen belül nem jön meg, nézd meg a <strong>Spam / Promóciók</strong> mappát is.</li>
+</ul>
+
+<h2>3. Első lépések</h2>
+<ul>
+<li><strong>Saját otthon:</strong> az első belépéskor megadod a neved és az otthonod nevét. Konyhával, Kamrával és Fürdőszobával indul, ezek mellé újakat is felvehetsz.</li>
+<li><strong>Csatlakozás a családhoz:</strong> ha egy családtagod már használja, kérd el tőle a meghívókódot (Profil › fogaskerék › Háztartás), és az első lépésnél válaszd a „Van meghívókódom” lehetőséget. Ő a csengőnél kap értesítést, és jóváhagyja a csatlakozásodat.</li>
+<li><strong>Termék felvétele:</strong> a menü közepén lévő <strong>Szkennelés</strong> gombbal olvasd be a termék vonalkódját. Ha a termék még nincs az adatbázisban, egy fotóval és a nevével te töltheted fel.</li>
+</ul>
+
+<h2>4. Mit érdemes kipróbálni?</h2>
+<ul>
+<li>Vegyél fel néhány terméket otthonról, különböző helyekre (helyiség › szekrény › polc).</li>
+<li>Adj meg lejáratot egy élelmiszernél, és figyeld a „Hamarosan lejár” jelzést.</li>
+<li>Állíts be „fogyóban” jelzést, és nézd meg a bevásárlólistát.</li>
+<li>Keresd meg egy termékedet az Otthon keresőjével („Hol van a…?”).</li>
+<li>Írj véleményt egy termékről, ami nálad van.</li>
+</ul>
+
+<h2>5. Visszajelzés</h2>
+<p>Minden észrevétel számít: hiba, furcsaság, ötlet, vagy ha valamit nem értettél.</p>
+<ul>
+<li><strong>Az appban:</strong> Profil › fogaskerék (Beállítások) › <strong>Visszajelzés küldése</strong>. Ide a választ is megkapod.</li>
+<li>Ha egy termék adata hibás: a termék oldalán <strong>Hiba jelentése</strong>.</li>
+<li>E-mailben: <a href="mailto:rendszerezo.app@gmail.com">rendszerezo.app@gmail.com</a> (képernyőképpel a legjobb).</li>
+</ul>
+
+<h2>6. Frissítés</h2>
+<p>Ha új tesztverzió jön, új letöltőlinket kapsz. Telepítsd ugyanúgy a régi fölé: az adataid megmaradnak, mert a felhőben vannak, nem a telefonon.</p>
+
+<p class="muted">Az adataid kezeléséről: <a href="adatvedelem.html">Adatvédelmi nyilatkozat</a>.</p>
+<footer><a href="index.html">Rendszerező</a> · <a href="teszt.html">Tesztelőknek</a> · <a href="adatvedelem.html">Adatvédelmi nyilatkozat</a></footer>
+</main>
+</body>
+</html>
